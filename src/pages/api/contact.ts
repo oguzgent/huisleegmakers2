@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 
 export const prerender = false;
 
-const ALLOWED_TYPES = ['woningontruiming', 'overlijden', 'bedrijfsontruiming', 'spoedontruiming', 'anders'];
+const ALLOWED_TYPES = ['woningontruiming', 'overlijden', 'bedrijfsontruiming', 'spoedontruiming', 'tuin', 'anders'];
 const MAX_FIELD_LENGTH = 500;
 const MAX_NAME_LENGTH = 100;
 
@@ -138,6 +138,7 @@ export const POST: APIRoute = async ({ request }) => {
         overlijden: 'Ontruiming na overlijden',
         bedrijfsontruiming: 'Bedrijfsontruiming',
         spoedontruiming: 'Spoedontruiming',
+        tuin: 'Tuin & buiten',
         anders: 'Anders',
       };
       const typeLabel = typeLabels[type] || type;

@@ -356,10 +356,14 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
                   <span class="flex items-center justify-center text-center min-h-[48px] px-3 rounded-lg border border-gray-300 bg-gray-50 text-[15px] sm:text-sm font-medium text-gray-700 transition-colors peer-hover:border-brand-300 peer-checked:bg-brand-600 peer-checked:border-brand-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2">Bedrijf</span>
                 </label>
                 <label class="relative cursor-pointer">
+                  <input type="radio" name="type" value="tuin" class="peer sr-only" />
+                  <span class="flex items-center justify-center text-center min-h-[48px] px-3 rounded-lg border border-gray-300 bg-gray-50 text-[15px] sm:text-sm font-medium text-gray-700 transition-colors peer-hover:border-brand-300 peer-checked:bg-brand-600 peer-checked:border-brand-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2">Tuin &amp; buiten</span>
+                </label>
+                <label class="relative cursor-pointer">
                   <input type="radio" name="type" value="spoedontruiming" class="peer sr-only" />
                   <span class="flex items-center justify-center text-center min-h-[48px] px-3 rounded-lg border border-gray-300 bg-gray-50 text-[15px] sm:text-sm font-medium text-gray-700 transition-colors peer-hover:border-brand-300 peer-checked:bg-brand-600 peer-checked:border-brand-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2">Spoed</span>
                 </label>
-                <label class="relative cursor-pointer col-span-2 sm:col-span-1">
+                <label class="relative cursor-pointer">
                   <input type="radio" name="type" value="anders" class="peer sr-only" />
                   <span class="flex items-center justify-center text-center min-h-[48px] px-3 rounded-lg border border-gray-300 bg-gray-50 text-[15px] sm:text-sm font-medium text-gray-700 transition-colors peer-hover:border-brand-300 peer-checked:bg-brand-600 peer-checked:border-brand-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2">Anders</span>
                 </label>
