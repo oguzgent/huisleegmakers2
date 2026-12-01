@@ -75,17 +75,31 @@
             </div>
           </div>
 
-          <div>
-            <label for="type" class="block text-sm font-medium text-gray-700 mb-1.5">Type Ontruiming <span aria-hidden="true">*</span><span class="sr-only">(verplicht)</span></label>
-            <select id="type" name="type" required aria-required="true" style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%236b7280%27%3E%3Cpath d=%27M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z%27/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-size:1.25rem;background-position:right 0.75rem center" class="w-full appearance-none bg-white border border-gray-300 rounded-lg pl-4 pr-10 py-3 invalid:text-gray-400 text-gray-900 text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all">
-              <option value="">Selecteer type</option>
-              <option value="woningontruiming" class="text-gray-900">Woningontruiming</option>
-              <option value="overlijden" class="text-gray-900">Ontruiming na overlijden</option>
-              <option value="bedrijfsontruiming" class="text-gray-900">Bedrijfsontruiming</option>
-              <option value="spoedontruiming" class="text-gray-900">Spoedontruiming</option>
-              <option value="anders" class="text-gray-900">Anders</option>
-            </select>
-          </div>
+          <fieldset>
+            <legend class="block text-sm font-medium text-gray-700 mb-1.5">Type ontruiming <span aria-hidden="true">*</span><span class="sr-only">(verplicht, kies er één)</span></legend>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <label class="relative cursor-pointer">
+              <input type="radio" name="type" value="woningontruiming" class="peer sr-only" required />
+              <span class="flex items-center justify-center text-center min-h-[48px] px-3 rounded-lg border border-gray-300 bg-white text-[15px] sm:text-sm font-medium text-gray-700 transition-colors peer-hover:border-brand-300 peer-checked:bg-brand-600 peer-checked:border-brand-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2">Woningontruiming</span>
+            </label>
+            <label class="relative cursor-pointer">
+              <input type="radio" name="type" value="overlijden" class="peer sr-only" />
+              <span class="flex items-center justify-center text-center min-h-[48px] px-3 rounded-lg border border-gray-300 bg-white text-[15px] sm:text-sm font-medium text-gray-700 transition-colors peer-hover:border-brand-300 peer-checked:bg-brand-600 peer-checked:border-brand-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2">Na overlijden</span>
+            </label>
+            <label class="relative cursor-pointer">
+              <input type="radio" name="type" value="bedrijfsontruiming" class="peer sr-only" />
+              <span class="flex items-center justify-center text-center min-h-[48px] px-3 rounded-lg border border-gray-300 bg-white text-[15px] sm:text-sm font-medium text-gray-700 transition-colors peer-hover:border-brand-300 peer-checked:bg-brand-600 peer-checked:border-brand-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2">Bedrijf</span>
+            </label>
+            <label class="relative cursor-pointer">
+              <input type="radio" name="type" value="spoedontruiming" class="peer sr-only" />
+              <span class="flex items-center justify-center text-center min-h-[48px] px-3 rounded-lg border border-gray-300 bg-white text-[15px] sm:text-sm font-medium text-gray-700 transition-colors peer-hover:border-brand-300 peer-checked:bg-brand-600 peer-checked:border-brand-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2">Spoed</span>
+            </label>
+            <label class="relative cursor-pointer col-span-2 sm:col-span-1">
+              <input type="radio" name="type" value="anders" class="peer sr-only" />
+              <span class="flex items-center justify-center text-center min-h-[48px] px-3 rounded-lg border border-gray-300 bg-white text-[15px] sm:text-sm font-medium text-gray-700 transition-colors peer-hover:border-brand-300 peer-checked:bg-brand-600 peer-checked:border-brand-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2">Anders</span>
+            </label>
+            </div>
+          </fieldset>
 
           <div>
             <label for="beschrijving" class="block text-sm font-medium text-gray-700 mb-1.5">Beschrijving</label>
