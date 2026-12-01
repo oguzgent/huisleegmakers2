@@ -185,7 +185,6 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
     <section class="py-16 md:py-20 bg-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
-          <p class="text-sm font-semibold text-brand-600 uppercase tracking-widest mb-3">Onze diensten</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-display mb-4">Wat wij doen in {loc.naam}</h2>
           <p class="text-gray-500 max-w-xl mx-auto">{loc.beschrijving}</p>
         </div>
@@ -222,43 +221,30 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
     <section class="py-16 md:py-20 bg-gray-50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10 sm:mb-14">
-          <p class="text-sm font-semibold text-brand-600 uppercase tracking-widest mb-3">Werkwijze</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-display mb-4">In 4 eenvoudige stappen</h2>
         </div>
 
-        <div class="hidden md:grid md:grid-cols-4 gap-5">
+        <ol class="md:grid md:grid-cols-4 md:gap-5">
           {werkwijze.map((stap, i) => (
-            <div class="relative bg-white rounded-xl p-6 border border-gray-100 shadow-sm text-center">
+            <li class="relative flex gap-4 md:block md:bg-white md:rounded-xl md:p-6 md:border md:border-gray-100 md:shadow-sm md:text-center">
               {i < 3 && (
-                <div class="hidden lg:block absolute top-1/2 -right-3 z-10 -translate-y-1/2">
+                <div class="hidden lg:block absolute top-1/2 -right-3 z-10 -translate-y-1/2" aria-hidden="true">
                   <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                 </div>
               )}
-              <div class={`inline-flex items-center justify-center w-12 h-12 ${stap.color} text-white text-lg font-bold rounded-xl mb-4`}>
-                {stap.nr}
-              </div>
-              <h3 class="text-base font-bold text-gray-900 mb-2 font-display">{stap.titel}</h3>
-              <p class="text-gray-500 text-sm leading-relaxed">{stap.beschrijving}</p>
-            </div>
-          ))}
-        </div>
-
-        <div class="md:hidden space-y-0">
-          {werkwijze.map((stap, i) => (
-            <div class="flex gap-4">
-              <div class="flex flex-col items-center">
-                <div class={`w-10 h-10 ${stap.color} text-white text-sm font-bold rounded-full flex items-center justify-center flex-shrink-0 z-10`}>
+              <div class="flex flex-col items-center md:block">
+                <div class={`w-10 h-10 md:w-12 md:h-12 ${stap.color} text-white text-sm md:text-lg font-bold rounded-full md:rounded-xl flex md:inline-flex items-center justify-center flex-shrink-0 z-10 md:mb-4`}>
                   {stap.nr}
                 </div>
-                {i < 3 && <div class="w-0.5 flex-1 bg-gray-200 my-1"></div>}
+                {i < 3 && <div class="w-0.5 flex-1 bg-gray-200 my-1 md:hidden" aria-hidden="true"></div>}
               </div>
-              <div class="flex-1 pb-6">
-                <h3 class="text-base font-bold text-gray-900 mb-1 font-display">{stap.titel}</h3>
+              <div class="flex-1 pb-6 md:pb-0">
+                <h3 class="text-base font-bold text-gray-900 mb-1 md:mb-2 font-display">{stap.titel}</h3>
                 <p class="text-gray-500 text-sm leading-relaxed">{stap.beschrijving}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
 
@@ -272,7 +258,6 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
     <section class="py-16 md:py-20 bg-white">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
-          <p class="text-sm font-semibold text-brand-600 uppercase tracking-widest mb-3">FAQ</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-display">Veelgestelde vragen over {loc.naam}</h2>
         </div>
         <div class="space-y-3">
@@ -297,7 +282,6 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
     <section id="contact-locatie" class="py-16 md:py-20 bg-gray-50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
-          <p class="text-sm font-semibold text-brand-600 uppercase tracking-widest mb-3">Contact</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-display mb-4">Ontruiming nodig in {loc.naam}?</h2>
           <p class="text-gray-500 max-w-xl mx-auto">Vraag vandaag nog een gratis bezichtiging aan. Wij zijn er binnen {loc.reistijd}.</p>
         </div>
@@ -373,10 +357,7 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
                 <textarea id="beschrijving" name="beschrijving" rows="3" class="w-full bg-gray-50 border border-gray-300 rounded-lg px-4 py-3 text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all resize-none" placeholder="Beschrijf kort uw situatie"></textarea>
               </div>
 
-              <label class="flex items-start gap-2.5 cursor-pointer">
-                <input type="checkbox" name="privacy" required class="mt-0.5 rounded border-gray-300 text-brand-600 focus:ring-brand-500" />
-                <span class="text-sm text-gray-500">Ik ga akkoord met het <a href="/privacy" class="text-brand-600 font-medium hover:underline">privacybeleid</a> *</span>
-              </label>
+              <p class="text-sm text-gray-500">Met dit formulier geeft u ons uw gegevens om u te contacteren over uw aanvraag. Meer info in ons <a href="/privacy" class="text-brand-600 font-medium hover:underline">privacybeleid</a>.</p>
 
               <button type="submit" id="locatie-submit-btn" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base px-6 py-3.5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md">
                 Plan Gratis Bezichtiging

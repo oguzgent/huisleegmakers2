@@ -42,7 +42,6 @@ const diensten = [
 <section id="diensten" class="py-20 md:py-24 bg-white">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-14">
-      <p class="text-sm font-semibold text-brand-600 uppercase tracking-widest mb-3">Onze diensten</p>
       <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight font-display mb-4">Voor wie werken wij?</h2>
       <p class="text-gray-500 max-w-xl mx-auto">Professionele ontruiming voor particulieren, bedrijven en organisaties. Altijd bezemschoon opgeleverd.</p>
     </div>
@@ -52,11 +51,7 @@ const diensten = [
         <article class={`bg-white rounded-xl p-5 sm:p-6 border shadow-sm hover:shadow-md transition-all duration-200 group border-l-4 ${d.iconColor.replace('text-', 'border-')}`}>
           <div class={`inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl ${d.iconBg} ${d.iconColor} mb-3 sm:mb-4`} set:html={d.icon} />
           <h3 class="text-lg font-bold text-gray-900 mb-2 font-display">{d.titel}</h3>
-          <p class="text-gray-500 text-[15px] leading-relaxed mb-4">{d.beschrijving}</p>
-          <span class="inline-flex items-center gap-1.5 text-sm font-medium text-green-700">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            Bezemschoon opgeleverd
-          </span>
+          <p class="text-gray-500 text-[15px] leading-relaxed">{d.beschrijving}</p>
         </article>
       ))}
     </div>

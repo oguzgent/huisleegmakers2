@@ -10,47 +10,30 @@ const stappen = [
 <section id="werkwijze" class="py-16 md:py-20 bg-gray-50">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-10 sm:mb-14">
-      <p class="text-sm font-semibold text-brand-600 uppercase tracking-widest mb-3">Werkwijze</p>
       <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight font-display mb-4">In 4 eenvoudige stappen</h2>
       <p class="text-gray-500 max-w-xl mx-auto text-sm sm:text-base">Van eerste contact tot bezemschone oplevering. Transparant en zonder verrassingen.</p>
     </div>
 
-    <!-- Desktop: horizontaal -->
-    <div class="hidden md:grid md:grid-cols-4 gap-5">
+    <ol class="md:grid md:grid-cols-4 md:gap-5">
       {stappen.map((stap, i) => (
-        <div class="relative bg-white rounded-xl p-6 border border-gray-100 shadow-sm text-center">
+        <li class="relative flex gap-4 md:block md:bg-white md:rounded-xl md:p-6 md:border md:border-gray-100 md:shadow-sm md:text-center">
           {i < 3 && (
-            <div class="hidden lg:block absolute top-1/2 -right-3 z-10 -translate-y-1/2">
+            <div class="hidden lg:block absolute top-1/2 -right-3 z-10 -translate-y-1/2" aria-hidden="true">
               <svg class="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
             </div>
           )}
-          <div class={`inline-flex items-center justify-center w-12 h-12 ${stap.color} text-white text-lg font-bold rounded-xl mb-4`}>
-            {stap.nr}
-          </div>
-          <h3 class="text-base font-bold text-gray-900 mb-2 font-display">{stap.titel}</h3>
-          <p class="text-gray-500 text-sm leading-relaxed">{stap.beschrijving}</p>
-        </div>
-      ))}
-    </div>
-
-    <!-- Mobiel: verticale timeline -->
-    <div class="md:hidden space-y-0">
-      {stappen.map((stap, i) => (
-        <div class="flex gap-4">
-          <!-- Timeline lijn + cirkel -->
-          <div class="flex flex-col items-center">
-            <div class={`w-10 h-10 ${stap.color} text-white text-sm font-bold rounded-full flex items-center justify-center flex-shrink-0 z-10`}>
+          <div class="flex flex-col items-center md:block">
+            <div class={`w-10 h-10 md:w-12 md:h-12 ${stap.color} text-white text-sm md:text-lg font-bold rounded-full md:rounded-xl flex md:inline-flex items-center justify-center flex-shrink-0 z-10 md:mb-4`}>
               {stap.nr}
             </div>
-            {i < 3 && <div class="w-0.5 flex-1 bg-gray-200 my-1"></div>}
+            {i < 3 && <div class="w-0.5 flex-1 bg-gray-200 my-1 md:hidden" aria-hidden="true"></div>}
           </div>
-          <!-- Content -->
-          <div class={`flex-1 pb-6 ${i === stappen.length - 1 ? '' : ''}`}>
-            <h3 class="text-base font-bold text-gray-900 mb-1 font-display">{stap.titel}</h3>
+          <div class="flex-1 pb-6 md:pb-0">
+            <h3 class="text-base font-bold text-gray-900 mb-1 md:mb-2 font-display">{stap.titel}</h3>
             <p class="text-gray-500 text-sm leading-relaxed">{stap.beschrijving}</p>
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>
