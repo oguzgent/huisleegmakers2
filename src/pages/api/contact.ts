@@ -216,8 +216,8 @@ function buildConfirmationEmail(naam: string, type: string, locatie: string): st
     </table>
     <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:18px 20px;margin:0 0 8px;">
       <table cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
-        <td><span style="font-size:14px;color:#991b1b;font-weight:600;">Spoed? Bel ons 24/7</span><br><span style="font-size:13px;color:#b91c1c;">Wij zijn dag en nacht bereikbaar</span></td>
-        <td align="right" valign="middle"><a href="tel:+32478225633" style="display:inline-block;background:#dc2626;color:#ffffff;font-size:14px;font-weight:700;padding:10px 20px;border-radius:8px;text-decoration:none;">0478 22 56 33</a></td>
+        <td><span style="font-size:14px;color:#991b1b;font-weight:600;">Spoed? Bel ons 24/&#8203;7</span><br><span style="font-size:13px;color:#b91c1c;">Wij zijn dag en nacht bereikbaar</span></td>
+        <td align="right" valign="middle"><a href="tel:+32478225633" style="display:inline-block;background:#dc2626;color:#ffffff;font-size:14px;font-weight:700;padding:10px 20px;border-radius:8px;text-decoration:none;white-space:nowrap;">0478&nbsp;22&nbsp;56&nbsp;33</a></td>
       </tr></table>
     </div>
   </div>

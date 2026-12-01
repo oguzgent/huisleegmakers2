@@ -1,5 +1,6 @@
 ---
 // Footer
+const jaar = new Date().getFullYear();
 ---
 
 <footer class="bg-gray-900 pt-16 pb-20 lg:pb-8" style="box-shadow: 0 50vh 0 50vh #111827;">
@@ -35,7 +36,7 @@
         <h3 class="text-xs font-semibold text-white uppercase tracking-widest mb-4">Contact</h3>
         <ul class="space-y-2.5 text-sm text-gray-400">
           <li><a href="tel:+32478225633" class="hover:text-white transition-colors">0478 22 56 33</a></li>
-          <li><a href="mailto:info@huisleegmakers.gent" class="hover:text-white transition-colors">info@huisleegmakers.gent</a></li>
+          <li><a href="mailto:info@huisleegmakers.gent" class="hover:text-white transition-colors break-all">info@huisleegmakers.gent</a></li>
           <li>Pinksterbloemstraat 3</li>
           <li>9030 Gent, Belgi&euml;</li>
         </ul>
@@ -53,7 +54,7 @@
     </div>
 
     <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p class="text-xs text-gray-500">&copy; 2025 Huisleegmakers. Alle rechten voorbehouden. BTW: BE0885513988</p>
+      <p class="text-xs text-gray-500">&copy; {jaar} Huisleegmakers. Alle rechten voorbehouden. BTW: BE0885513988</p>
       <a href="/privacy" class="text-xs text-gray-500 hover:text-white transition-colors">Privacyverklaring</a>
     </div>
   </div>
