@@ -180,6 +180,18 @@ export const locaties: Locatie[] = [
     metaDescription: 'Woningontruiming in De Pinte? Huisleegmakers uit Gent biedt gratis bezichtiging, transparante offerte en bezemschone oplevering. Bel ons op 0478 22 56 33.',
     heroAlt: 'Gemeente De Pinte - woningontruiming door Huisleegmakers',
   },
+  {
+    slug: 'evergem',
+    naam: 'Evergem',
+    postcode: '9940',
+    afstand: '10 km',
+    reistijd: '15 minuten',
+    beschrijving: 'Evergem ligt ten noorden van Gent, langs het kanaal Gent-Terneuzen, met de deelgemeenten Ertvelde, Kluizen en Sleidinge. Veel rijwoningen, gezinswoningen en landelijke eigendommen.',
+    intro: 'Moet er een woning ontruimd worden in Evergem, Ertvelde, Kluizen of Sleidinge? Vanuit onze vestiging in Mariakerke zijn wij snel ter plaatse. Wij ontruimen woningen, appartementen, zolders, kelders en tuinen, respectvol en bezemschoon. Altijd met een gratis bezichtiging vooraf.',
+    metaTitle: 'Woningontruiming Evergem | Huisleegmakers Gent',
+    metaDescription: 'Woning ontruimen in Evergem, Ertvelde, Kluizen of Sleidinge? Huisleegmakers is er binnen 15 minuten. Gratis bezichtiging, bezemschoon opgeleverd. Bel 0478 22 56 33.',
+    heroAlt: 'Opgeruimde tuin na een ontruiming door Huisleegmakers',
+  },
 ];
 
 export function getLocatie(slug: string): Locatie | undefined {
