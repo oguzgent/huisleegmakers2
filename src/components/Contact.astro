@@ -1,6 +1,6 @@
 ---
 // Contact sectie
-const { voorkeur = '', titel = 'Klaar voor een zorgeloze ontruiming?', tekst = 'Vraag vandaag nog een gratis offerte aan. Wij reageren binnen 24 uur.' } = Astro.props;
+const { voorkeur = '', knopTekst = 'Plan Gratis Bezichtiging', titel = 'Klaar voor een zorgeloze ontruiming?', tekst = 'Vraag vandaag nog een gratis offerte aan. Wij reageren binnen 24 uur.' } = Astro.props;
 ---
 
 <section id="contact" class="py-20 md:py-24 bg-white">
@@ -113,8 +113,8 @@ const { voorkeur = '', titel = 'Klaar voor een zorgeloze ontruiming?', tekst = '
 
           <p class="text-sm text-gray-500">Met dit formulier geeft u ons uw gegevens om u te contacteren over uw aanvraag. Meer info in ons <a href="/privacy" class="text-brand-600 font-medium hover:underline">privacybeleid</a>.</p>
 
-          <button type="submit" id="submit-btn" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base px-6 py-3.5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md">
-            Plan Gratis Bezichtiging
+          <button type="submit" id="submit-btn" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base px-6 py-3.5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md" data-tekst={knopTekst}>
+            {knopTekst}
           </button>
           <div id="form-message" class="hidden text-center text-sm font-medium py-3 rounded-lg" role="alert" aria-live="polite" aria-atomic="true"></div>
         </form>
@@ -155,6 +155,6 @@ const { voorkeur = '', titel = 'Klaar voor een zorgeloze ontruiming?', tekst = '
     }
 
     btn.disabled = false;
-    btn.textContent = 'Plan Gratis Bezichtiging';
+    btn.textContent = btn.dataset.tekst || 'Plan Gratis Bezichtiging';
   });
 </script>

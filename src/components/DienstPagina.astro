@@ -30,6 +30,9 @@ interface Props {
   voorkeur: string;
   contactTitel: string;
   contactTekst: string;
+  knopTekst?: string;
+  voorwaardenTitel?: string;
+  voorwaarden?: { kop: string; tekst: string; soort: 'ja' | 'half' | 'nee' }[];
 }
 
 const p = Astro.props;
@@ -89,6 +92,25 @@ const check = '<svg aria-hidden="true" class="w-5 h-5 text-brand-600 flex-shrink
       </div>
     </div>
   </section>
+
+
+  {p.voorwaarden && (
+    <section class="py-14 md:py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight font-display text-center mb-8">{p.voorwaardenTitel}</h2>
+        <div class="space-y-3">
+          {p.voorwaarden.map((v) => (
+            <div class={`rounded-xl border p-5 sm:p-6 ${v.soort === 'ja' ? 'bg-green-50/60 border-green-100' : v.soort === 'half' ? 'bg-amber-50/60 border-amber-100' : 'bg-gray-50 border-gray-200'}`}>
+              <h3 class="font-bold text-gray-900 font-display mb-1 flex items-center gap-2">
+                <span class={`w-2.5 h-2.5 rounded-full ${v.soort === 'ja' ? 'bg-green-500' : v.soort === 'half' ? 'bg-amber-400' : 'bg-gray-400'}`}></span>{v.kop}
+              </h3>
+              <p class="text-gray-600 text-[15px] leading-relaxed">{v.tekst}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- Stappen -->
   <section id="werkwijze" class="py-14 md:py-20 bg-gray-50">
@@ -155,7 +177,7 @@ const check = '<svg aria-hidden="true" class="w-5 h-5 text-brand-600 flex-shrink
   </section>
 
   <Reviews />
-  <Contact voorkeur={p.voorkeur} titel={p.contactTitel} tekst={p.contactTekst} />
+  <Contact voorkeur={p.voorkeur} titel={p.contactTitel} tekst={p.contactTekst} knopTekst={p.knopTekst} />
 </main>
 <Footer />
 <CookieBanner />

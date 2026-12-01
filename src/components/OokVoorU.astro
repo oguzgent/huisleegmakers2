@@ -1,0 +1,27 @@
+---
+// Extra diensten: tuin en oud ijzer, met link naar de eigen pagina
+const items = [
+  { href: '/tuin-opruimen-gent', titel: 'Tuin & buiten', tekst: 'Verwilderde tuin, snoeiafval, terras of zijgang leegmaken.', icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 21v-7m0 0c-3 0-5-2-5-5 2.5 0 5 1.5 5 5zm0 0c3 0 5-2 5-5-2.5 0-5 1.5-5 5zM4 21h16"/>' },
+  { href: '/oud-ijzer-ophalen-gent', titel: 'Gratis oud ijzer', tekst: 'Wij halen uw oud ijzer en metalen gratis op. Stuur een foto.', icon: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 17h16M6 17V9l6-4 6 4v8M9 17v-4h6v4"/>' },
+];
+---
+
+<section class="pb-16 md:pb-20 -mt-8 md:-mt-10 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-[0.15em] text-center mb-4">Ook voor u in Gent en Groot-Gent</h3>
+    <div class="grid sm:grid-cols-2 gap-3 sm:gap-5">
+      {items.map((i) => (
+        <a href={i.href} class="group flex items-center gap-4 bg-brand-50/60 hover:bg-brand-50 border border-brand-100 hover:border-brand-200 rounded-xl p-4 sm:p-5 transition-colors">
+          <span class="w-11 h-11 rounded-xl bg-white text-brand-600 flex items-center justify-center flex-shrink-0 border border-brand-100">
+            <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={i.icon} />
+          </span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-bold text-gray-900 font-display">{i.titel}</span>
+            <span class="block text-sm text-gray-600 leading-snug">{i.tekst}</span>
+          </span>
+          <svg aria-hidden="true" class="w-5 h-5 text-brand-600 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
