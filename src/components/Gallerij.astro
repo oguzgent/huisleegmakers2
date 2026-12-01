@@ -1,193 +1,77 @@
 ---
-// Foto gallerij / carousel - Sanity CMS ready
-const fotos = [
-  { src: '/images/gallerij/woonkamer-voor.webp', alt: 'Woonkamer voor ontruiming - vol met meubels, tapijt en persoonlijke spullen' },
-  { src: '/images/gallerij/woonkamer-na.webp', alt: 'Woonkamer na ontruiming - volledig leeg en bezemschoon opgeleverd door Huisleegmakers' },
-  { src: '/images/gallerij/slaapkamer-voor.webp', alt: 'Slaapkamer voor ontruiming - bed, kledingkast en ladekast met persoonlijke spullen' },
-  { src: '/images/gallerij/slaapkamer-na.webp', alt: 'Slaapkamer na ontruiming - volledig leeggeruimd en bezemschoon opgeleverd' },
-  { src: '/images/gallerij/badkamer-voor.webp', alt: 'Badkamer voor ontruiming - wasmachine, stoel en spullen rondom het bad' },
-  { src: '/images/gallerij/badkamer-na.webp', alt: 'Badkamer na ontruiming - leeg en schoon opgeleverd door Huisleegmakers' },
-  { src: '/images/gallerij/tuin-voor.webp', alt: 'Tuin voor de opruiming - hoog gras, onkruid en snoeiafval' },
-  { src: '/images/gallerij/tuin-na.webp', alt: 'Tuin na de opruiming - gras gemaaid en afval afgevoerd door Huisleegmakers' },
-  { src: '/images/gallerij/terras-voor.webp', alt: 'Terras voor de opruiming - fiets, zakken, krukje en snoeiafval tegen de muur' },
-  { src: '/images/gallerij/terras-na.webp', alt: 'Terras na de opruiming - leeg en schoon opgeleverd' },
-  { src: '/images/gallerij/zijgang-voor.webp', alt: 'Zijgang voor de opruiming - spiegel, dozen en afval tegen de gevel' },
-  { src: '/images/gallerij/zijgang-na.webp', alt: 'Zijgang na de opruiming - pad vrij en schoon' },
+// Realisaties: voor/na per ruimte met schuifbalk. Gsm: swipen per paar. Pc: raster.
+const paren = [
+  { naam: 'Woonkamer', voor: '/images/gallerij/woonkamer-voor.webp', voorAlt: 'Woonkamer voor ontruiming - vol met meubels, tapijt en persoonlijke spullen', na: '/images/gallerij/woonkamer-na.webp', naAlt: 'Woonkamer na ontruiming - volledig leeg en bezemschoon opgeleverd door Huisleegmakers' },
+  { naam: 'Slaapkamer', voor: '/images/gallerij/slaapkamer-voor.webp', voorAlt: 'Slaapkamer voor ontruiming - bed, kledingkast en ladekast met persoonlijke spullen', na: '/images/gallerij/slaapkamer-na.webp', naAlt: 'Slaapkamer na ontruiming - volledig leeggeruimd en bezemschoon opgeleverd' },
+  { naam: 'Badkamer', voor: '/images/gallerij/badkamer-voor.webp', voorAlt: 'Badkamer voor ontruiming - wasmachine, stoel en spullen rondom het bad', na: '/images/gallerij/badkamer-na.webp', naAlt: 'Badkamer na ontruiming - leeg en schoon opgeleverd door Huisleegmakers' },
+  { naam: 'Tuin', voor: '/images/gallerij/tuin-voor.webp', voorAlt: 'Tuin voor de opruiming - hoog gras, onkruid en snoeiafval', na: '/images/gallerij/tuin-na.webp', naAlt: 'Tuin na de opruiming - gras gemaaid en afval afgevoerd door Huisleegmakers' },
+  { naam: 'Terras', voor: '/images/gallerij/terras-voor.webp', voorAlt: 'Terras voor de opruiming - fiets, zakken, krukje en snoeiafval tegen de muur', na: '/images/gallerij/terras-na.webp', naAlt: 'Terras na de opruiming - leeg en schoon opgeleverd' },
+  { naam: 'Zijgang', voor: '/images/gallerij/zijgang-voor.webp', voorAlt: 'Zijgang voor de opruiming - spiegel, dozen en afval tegen de gevel', na: '/images/gallerij/zijgang-na.webp', naAlt: 'Zijgang na de opruiming - pad vrij en schoon' }
 ];
-
-const carouselFotos = [...fotos, ...fotos];
-const realCount = fotos.length;
 ---
 
 <section id="gallerij" class="py-16 md:py-20 bg-white">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-10">
+    <div class="text-center mb-8 md:mb-10">
       <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight font-display mb-4">Bekijk onze realisaties</h2>
-      <p class="text-gray-500 max-w-xl mx-auto">Van eerste contact tot bezemschone oplevering. Bekijk enkele voorbeelden van ons werk.</p>
+      <p class="text-gray-500 max-w-xl mx-auto">Schuif over de foto om het verschil te zien: voor en na onze ontruiming.</p>
     </div>
+  </div>
 
-    <!-- Carousel -->
-    <div class="relative" role="region" aria-label="Foto galerij" aria-roledescription="carousel">
-      <!-- Prev button -->
-      <button id="gallery-prev" class="hidden md:flex absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white border border-gray-200 shadow-md items-center justify-center hover:bg-gray-50 hover:border-gray-300 transition-all" aria-label="Vorige foto">
-        <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-      </button>
-
-      <!-- Track wrapper -->
-      <div class="overflow-hidden">
-        <div id="gallery-track" class="flex gap-4" data-real-count={realCount}>
-          {carouselFotos.map((foto, i) => (
-            <div class="gallery-card flex-shrink-0 w-[260px] sm:w-[300px] md:w-[340px]" data-index={i}>
-              <div class="aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 border border-gray-100 shadow-sm relative group">
-                <img
-                  src={foto.src}
-                  alt={foto.alt}
-                  class="gallery-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  width="340"
-                  height="255"
-                  loading="lazy"
-                />
-                <span class:list={[
-                  'absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-semibold tracking-wide backdrop-blur-sm shadow-sm',
-                  i % 2 === 0 ? 'bg-gray-900/60 text-white' : 'bg-brand-600/80 text-white'
-                ]}>
-                  {i % 2 === 0 ? 'Voor' : 'Na'}
-                </span>
-              </div>
-            </div>
-          ))}
+  <div id="vn-track" class="flex gap-4 overflow-x-auto snap-x snap-mandatory px-4 pb-2 scroll-px-4 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible md:max-w-6xl md:mx-auto md:px-6 lg:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    {paren.map((p) => (
+      <figure class="snap-center flex-shrink-0 w-[85%] sm:w-[60%] md:w-auto">
+        <div class="vn relative aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 border border-gray-100 shadow-sm select-none" style="--pos:50%">
+          <img src={p.na} alt={p.naAlt} class="absolute inset-0 w-full h-full object-cover" width="400" height="300" loading="lazy" draggable="false" />
+          <img src={p.voor} alt={p.voorAlt} class="absolute inset-0 w-full h-full object-cover" style="clip-path:inset(0 calc(100% - var(--pos)) 0 0)" width="400" height="300" loading="lazy" draggable="false" />
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-semibold bg-gray-900/70 text-white pointer-events-none">Voor</span>
+          <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-600 text-white pointer-events-none">Na</span>
+          <div class="absolute inset-y-0 w-0.5 bg-white shadow pointer-events-none" style="left:var(--pos)" aria-hidden="true">
+            <span class="vn-handle pointer-events-auto absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white shadow-lg flex items-center justify-center text-brand-600 cursor-ew-resize" style="touch-action:none">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>
+            </span>
+          </div>
+          <input type="range" min="0" max="100" value="50" class="vn-range sr-only" aria-label={`Vergelijk ${p.naam} voor en na`} />
         </div>
-      </div>
+        <figcaption class="mt-2 text-sm font-semibold text-gray-700 text-center">{p.naam}</figcaption>
+      </figure>
+    ))}
+  </div>
 
-      <!-- Next button -->
-      <button id="gallery-next" class="hidden md:flex absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white border border-gray-200 shadow-md items-center justify-center hover:bg-gray-50 hover:border-gray-300 transition-all" aria-label="Volgende foto">
-        <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-      </button>
-    </div>
-
-    <!-- Dots -->
-    <div class="flex items-center justify-center gap-4 mt-5">
-      {fotos.map((_, i) => (
-        <button class="gallery-dot relative w-3 h-3 rounded-full bg-gray-300 transition-all duration-200 before:absolute before:-inset-2 before:content-['']" data-index={i} aria-label={`Ga naar foto ${i + 1}`}></button>
-      ))}
-    </div>
+  <div class="flex items-center justify-center gap-3 mt-4 md:hidden" aria-hidden="true">
+    {paren.map((_, i) => <span class="vn-dot w-2 h-2 rounded-full bg-gray-300 transition-colors" data-i={i}></span>)}
   </div>
 </section>
 
+
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const track = document.getElementById('gallery-track') as HTMLElement | null;
-    const prev = document.getElementById('gallery-prev') as HTMLButtonElement | null;
-    const next = document.getElementById('gallery-next') as HTMLButtonElement | null;
-    const dots = document.querySelectorAll('.gallery-dot') as NodeListOf<HTMLButtonElement>;
-    const cards = document.querySelectorAll('.gallery-card') as NodeListOf<HTMLElement>;
-
-    if (!track || cards.length === 0) return;
-
-    const realCount = parseInt(track.dataset.realCount || '6');
-    let currentIndex = 0;
-    let isMoving = false;
-
-    function getCardWidth(): number {
-      return (cards[0]?.offsetWidth || 300) + 16;
-    }
-
-    function updateDots() {
-      const dotIndex = ((currentIndex % realCount) + realCount) % realCount;
-      dots.forEach((d, i) => {
-        const isActive = i === dotIndex;
-        d.classList.toggle('bg-brand-600', isActive);
-        d.classList.toggle('w-6', isActive);
-        d.classList.toggle('bg-gray-300', !isActive);
-        d.classList.toggle('w-3', !isActive);
-      });
-    }
-
-    function goTo(index: number, animate = true) {
-      if (animate) {
-        isMoving = true;
-        track!.style.transition = 'transform 400ms ease';
-      } else {
-        track!.style.transition = 'none';
-      }
-
-      currentIndex = index;
-      track!.style.transform = `translateX(-${index * getCardWidth()}px)`;
-
-      if (!animate) {
-        track!.offsetHeight; // force reflow
-        isMoving = false;
-      }
-
-      updateDots();
-    }
-
-    // Na elke animatie: als we in de kloon-zone zijn, spring onzichtbaar terug
-    track.addEventListener('transitionend', () => {
-      isMoving = false;
-      if (currentIndex >= realCount) {
-        goTo(currentIndex - realCount, false);
-      }
-    });
-
-    next?.addEventListener('click', () => {
-      if (isMoving) return;
-      goTo(currentIndex + 1);
-    });
-
-    prev?.addEventListener('click', () => {
-      if (isMoving) return;
-      if (currentIndex <= 0) {
-        goTo(realCount, false);
-        requestAnimationFrame(() => goTo(realCount - 1));
-      } else {
-        goTo(currentIndex - 1);
-      }
-    });
-
-    dots.forEach(d => {
-      d.addEventListener('click', () => {
-        if (isMoving) return;
-        const idx = parseInt(d.getAttribute('data-index') || '0');
-        goTo(idx);
-      });
-    });
-
-    // Touch/swipe support
-    let touchStartX = 0;
-    let touchDeltaX = 0;
-
-    track.addEventListener('touchstart', (e) => {
-      if (isMoving) return;
-      touchStartX = e.touches[0].clientX;
-      touchDeltaX = 0;
-      track!.style.transition = 'none';
-    }, { passive: true });
-
-    track.addEventListener('touchmove', (e) => {
-      touchDeltaX = e.touches[0].clientX - touchStartX;
-      const offset = currentIndex * getCardWidth() - touchDeltaX;
-      track!.style.transform = `translateX(-${offset}px)`;
-    }, { passive: true });
-
-    track.addEventListener('touchend', () => {
-      const threshold = getCardWidth() / 4;
-      if (touchDeltaX > threshold) {
-        if (currentIndex <= 0) {
-          goTo(realCount, false);
-          requestAnimationFrame(() => goTo(realCount - 1));
-        } else {
-          goTo(currentIndex - 1);
-        }
-      } else if (touchDeltaX < -threshold) {
-        goTo(currentIndex + 1);
-      } else {
-        goTo(currentIndex);
-      }
-    });
-
-    window.addEventListener('resize', () => goTo(currentIndex, false));
-
-    updateDots();
+  document.querySelectorAll<HTMLElement>('.vn').forEach((box) => {
+    const r = box.querySelector<HTMLInputElement>('.vn-range')!;
+    const h = box.querySelector<HTMLElement>('.vn-handle')!;
+    const set = (v: number) => { v = Math.max(0, Math.min(100, v)); box.style.setProperty('--pos', v + '%'); r.value = String(Math.round(v)); };
+    const fromX = (x: number) => { const b = box.getBoundingClientRect(); set(((x - b.left) / b.width) * 100); };
+    r.addEventListener('input', () => set(+r.value));
+    let drag = false;
+    h.addEventListener('pointerdown', (e) => { drag = true; h.setPointerCapture(e.pointerId); e.preventDefault(); });
+    h.addEventListener('pointermove', (e) => { if (drag) fromX(e.clientX); });
+    h.addEventListener('pointerup', () => { drag = false; });
+    h.addEventListener('pointercancel', () => { drag = false; });
+    let sx = 0, sy = 0;
+    box.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
+    box.addEventListener('click', (e) => { if (Math.abs(e.clientX - sx) < 8 && Math.abs(e.clientY - sy) < 8) fromX(e.clientX); });
   });
+  const track = document.getElementById('vn-track');
+  const dots = document.querySelectorAll<HTMLElement>('.vn-dot');
+  if (track && dots.length) {
+    const upd = () => {
+      const cards = Array.from(track.children) as HTMLElement[];
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, d = Infinity;
+      cards.forEach((c, i) => { const m = c.offsetLeft + c.offsetWidth / 2; if (Math.abs(m - mid) < d) { d = Math.abs(m - mid); best = i; } });
+      dots.forEach((dot, i) => dot.classList.toggle('bg-brand-600', i === best));
+      dots.forEach((dot, i) => dot.classList.toggle('bg-gray-300', i !== best));
+    };
+    track.addEventListener('scroll', upd, { passive: true });
+    upd();
+  }
 </script>
