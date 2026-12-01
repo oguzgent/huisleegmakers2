@@ -27,10 +27,10 @@ if (!loc) {
 const siteUrl = 'https://www.huisleegmakers.gent';
 
 const werkwijze = [
-  { nr: '1', titel: 'Contact & Afspraak', beschrijving: `Bel, mail of vul het formulier in. Binnen 24 uur plannen wij een gratis bezichtiging in ${loc.naam}.`, color: 'bg-brand-600' },
-  { nr: '2', titel: 'Gratis Bezichtiging', beschrijving: `Wij komen gratis langs in ${loc.naam} (${loc.reistijd} rijden) om alles te bekijken.`, color: 'bg-green-600' },
-  { nr: '3', titel: 'Vrijblijvende Offerte', beschrijving: 'Binnen 24 uur ontvangt u een heldere offerte. Geen verborgen kosten, beloofd.', color: 'bg-amber-500' },
-  { nr: '4', titel: 'Bezemschoon Opgeleverd', beschrijving: 'Ons team voert alles uit en levert bezemschoon op. U hoeft niks te doen.', color: 'bg-brand-600' },
+  { nr: '1', titel: 'Contact & Afspraak', beschrijving: `Bel, mail of vul het formulier in. Binnen 24 uur plannen wij een gratis bezichtiging in ${loc.naam}.`, color: 'bg-brand-600 text-white' },
+  { nr: '2', titel: 'Gratis Bezichtiging', beschrijving: `Wij komen gratis langs in ${loc.naam} (${loc.reistijd} rijden) om alles te bekijken.`, color: 'bg-brand-600 text-white' },
+  { nr: '3', titel: 'Vrijblijvende Offerte', beschrijving: 'Binnen 24 uur ontvangt u een heldere offerte. Geen verborgen kosten, beloofd.', color: 'bg-brand-600 text-white' },
+  { nr: '4', titel: 'Bezemschoon Opgeleverd', beschrijving: 'Ons team voert alles uit en levert bezemschoon op. U hoeft niks te doen.', color: 'bg-amber-400 text-gray-900' },
 ];
 
 const faqs = [
@@ -198,16 +198,16 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
             <p class="text-gray-500 text-[15px] leading-relaxed">Complete ontruiming van woningen en appartementen in {loc.naam}. Respectvol en bezemschoon.</p>
           </article>
 
-          <article class="bg-white rounded-xl p-5 sm:p-6 border shadow-sm border-l-4 border-l-rose-600">
-            <div class="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-rose-50 text-rose-600 mb-3">
+          <article class="bg-white rounded-xl p-5 sm:p-6 border shadow-sm border-l-4 border-l-brand-600">
+            <div class="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-50 text-brand-600 mb-3">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
             </div>
             <h3 class="text-lg font-bold text-gray-900 mb-2 font-display">Ontruiming na overlijden</h3>
             <p class="text-gray-500 text-[15px] leading-relaxed">Respectvolle begeleiding bij het ontruimen na een overlijden. Met aandacht voor persoonlijke spullen.</p>
           </article>
 
-          <article class="bg-white rounded-xl p-5 sm:p-6 border shadow-sm border-l-4 border-l-amber-500">
-            <div class="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-amber-600 mb-3">
+          <article class="bg-white rounded-xl p-5 sm:p-6 border shadow-sm border-l-4 border-l-brand-600">
+            <div class="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-brand-50 text-brand-600 mb-3">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
             </div>
             <h3 class="text-lg font-bold text-gray-900 mb-2 font-display">Spoedontruiming</h3>
@@ -233,7 +233,7 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
                 </div>
               )}
               <div class="flex flex-col items-center md:block">
-                <div class={`w-10 h-10 md:w-12 md:h-12 ${stap.color} text-white text-sm md:text-lg font-bold rounded-full md:rounded-xl flex md:inline-flex items-center justify-center flex-shrink-0 z-10 md:mb-4`}>
+                <div class={`w-10 h-10 md:w-12 md:h-12 ${stap.color} text-sm md:text-lg font-bold rounded-full md:rounded-xl flex md:inline-flex items-center justify-center flex-shrink-0 z-10 md:mb-4`}>
                   {stap.nr}
                 </div>
                 {i < 3 && <div class="w-0.5 flex-1 bg-gray-200 my-1 md:hidden" aria-hidden="true"></div>}

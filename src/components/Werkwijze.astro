@@ -1,9 +1,9 @@
 ---
 const stappen = [
-  { nr: '1', titel: 'Contact & Afspraak', beschrijving: 'Bel, mail of vul het formulier in. Binnen 24 uur plannen wij een gratis bezichtiging.', color: 'bg-brand-600', border: 'border-brand-200' },
-  { nr: '2', titel: 'Gratis Bezichtiging', beschrijving: 'Wij komen gratis langs om alles te bekijken en uw wensen te bespreken.', color: 'bg-green-600', border: 'border-green-200' },
-  { nr: '3', titel: 'Vrijblijvende Offerte', beschrijving: 'Binnen 24 uur ontvangt u een heldere offerte. Geen verborgen kosten, beloofd.', color: 'bg-amber-500', border: 'border-amber-200' },
-  { nr: '4', titel: 'Bezemschoon Opgeleverd', beschrijving: 'Ons team voert alles uit en levert bezemschoon op. U hoeft niks te doen.', color: 'bg-brand-600', border: 'border-brand-200' },
+  { nr: '1', titel: 'Contact & Afspraak', beschrijving: 'Bel, mail of vul het formulier in. Binnen 24 uur plannen wij een gratis bezichtiging.', color: 'bg-brand-600 text-white', border: 'border-brand-200' },
+  { nr: '2', titel: 'Gratis Bezichtiging', beschrijving: 'Wij komen gratis langs om alles te bekijken en uw wensen te bespreken.', color: 'bg-brand-600 text-white', border: 'border-brand-200' },
+  { nr: '3', titel: 'Vrijblijvende Offerte', beschrijving: 'Binnen 24 uur ontvangt u een heldere offerte. Geen verborgen kosten, beloofd.', color: 'bg-brand-600 text-white', border: 'border-brand-200' },
+  { nr: '4', titel: 'Bezemschoon Opgeleverd', beschrijving: 'Ons team voert alles uit en levert bezemschoon op. U hoeft niks te doen.', color: 'bg-amber-400 text-gray-900', border: 'border-brand-200' },
 ];
 ---
 
@@ -23,7 +23,7 @@ const stappen = [
             </div>
           )}
           <div class="flex flex-col items-center md:block">
-            <div class={`w-10 h-10 md:w-12 md:h-12 ${stap.color} text-white text-sm md:text-lg font-bold rounded-full md:rounded-xl flex md:inline-flex items-center justify-center flex-shrink-0 z-10 md:mb-4`}>
+            <div class={`w-10 h-10 md:w-12 md:h-12 ${stap.color} text-sm md:text-lg font-bold rounded-full md:rounded-xl flex md:inline-flex items-center justify-center flex-shrink-0 z-10 md:mb-4`}>
               {stap.nr}
             </div>
             {i < 3 && <div class="w-0.5 flex-1 bg-gray-200 my-1 md:hidden" aria-hidden="true"></div>}
