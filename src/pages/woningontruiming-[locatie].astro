@@ -486,7 +486,7 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
-        body: new FormData(form),
+        body: (() => { const fd = new FormData(form); fd.append('ms', String(Math.round(performance.now()))); return fd; })(),
       });
       const data = await res.json();
 

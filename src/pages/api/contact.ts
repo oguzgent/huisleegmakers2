@@ -8,12 +8,12 @@ const MAX_NAME_LENGTH = 100;
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    // CSRF: check Origin/Referer header
-    const origin = request.headers.get('origin') || request.headers.get('referer') || '';
-    const allowedOrigins = ['https://huisleegmakers.gent', 'https://www.huisleegmakers.gent', 'https://huisleegmakers2.vercel.app', 'https://huisleegmakers-kohl.vercel.app', 'https://huisleegmakers-nasgents-projects.vercel.app', 'http://localhost:4321', 'http://localhost:4322'];
-    // Ook Vercel preview URLs toestaan (unieke hashes per deployment)
-    const isVercelPreview = origin.includes('-nasgents-projects.vercel.app');
-    const isAllowed = allowedOrigins.some(o => origin.startsWith(o)) || isVercelPreview;
+    // Herkomst controleren: exacte hostnaam (geen 'begint met'), plus testversies van dit Vercel-team
+    let host = '';
+    try { host = new URL(request.headers.get('origin') || request.headers.get('referer') || '').host; } catch {}
+    const allowedHosts = ['huisleegmakers.gent', 'www.huisleegmakers.gent', 'huisleegmakers2.vercel.app', 'localhost:4321', 'localhost:4322'];
+    const isVercelPreview = /^huisleegmakers2-[a-z0-9-]+-huisleegmakersgent-9931s-projects\.vercel\.app$/.test(host);
+    const isAllowed = allowedHosts.includes(host) || isVercelPreview;
     if (!isAllowed) {
       return new Response(JSON.stringify({ error: 'Ongeldig verzoek.' }), { status: 403 });
     }
@@ -25,12 +25,26 @@ export const POST: APIRoute = async ({ request }) => {
       return new Response(JSON.stringify({ message: 'OK' }), { status: 200 });
     }
 
+    // Tijdscontrole: het formulier stuurt mee hoe lang de pagina open was.
+    // Ontbreekt dat, of is het korter dan 3 seconden, dan is het (bijna zeker) een bot.
+    // Bots krijgen 'OK' terug, maar er wordt niets verstuurd.
+    const msOpen = Number(data.get('ms'));
+    if (!Number.isFinite(msOpen) || msOpen < 3000) {
+      return new Response(JSON.stringify({ message: 'OK' }), { status: 200 });
+    }
+
     const naam = data.get('naam')?.toString().trim().slice(0, MAX_NAME_LENGTH);
     const telefoon = data.get('telefoon')?.toString().trim().slice(0, 30);
     const email = data.get('email')?.toString().trim().slice(0, 254);
     const locatie = data.get('locatie')?.toString().trim().slice(0, MAX_NAME_LENGTH);
     const type = data.get('type')?.toString().trim();
     const beschrijving = data.get('beschrijving')?.toString().trim().slice(0, MAX_FIELD_LENGTH);
+
+    // Geen links in naam of gemeente: die komen anders in de bevestigingsmail terecht
+    const linkPattern = /(https?:\/\/|www\.|\.(com|net|org|ru|xyz|top|info|io|be|nl)\b)/i;
+    if ((naam && linkPattern.test(naam)) || (locatie && linkPattern.test(locatie))) {
+      return new Response(JSON.stringify({ message: 'OK' }), { status: 200 });
+    }
 
     if (!naam || !telefoon || !locatie || !type) {
       return new Response(
