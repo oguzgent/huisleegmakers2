@@ -44,6 +44,7 @@
         <div class="relative hidden lg:block">
           <div class="rounded-2xl overflow-hidden bg-gray-200 shadow-lg">
             <picture>
+              <source media="(max-width: 1023px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
               <source srcset="/images/hero-ontruiming.webp" type="image/webp" />
               <img
                 src="/images/hero-ontruiming.jpg"
@@ -71,14 +72,16 @@
         <!-- Mobiel: afbeelding onder CTAs -->
         <div class="lg:hidden rounded-xl overflow-hidden shadow-md -mx-1">
           <picture>
-            <source srcset="/images/hero-ontruiming.webp" type="image/webp" />
+            <source media="(min-width: 1024px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+            <source srcset="/images/hero-ontruiming-800.webp 800w, /images/hero-ontruiming.webp 1200w" sizes="100vw" type="image/webp" />
             <img
               src="/images/hero-ontruiming.jpg"
               alt="De Graslei in Gent - werkgebied van Huisleegmakers woningontruiming"
               class="w-full h-auto"
               width="1200"
               height="971"
-              loading="lazy"
+              loading="eager"
+              fetchpriority="high"
             />
           </picture>
         </div>

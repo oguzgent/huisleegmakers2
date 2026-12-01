@@ -87,7 +87,7 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
 
             <!-- CTAs -->
             <div class="flex flex-col sm:flex-row gap-3 mb-6 sm:mb-8">
-              <a href="#contact-locatie" class="inline-flex items-center justify-center bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm sm:text-base px-6 py-3 sm:py-3.5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md">
+              <a href="#contact" class="inline-flex items-center justify-center bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm sm:text-base px-6 py-3 sm:py-3.5 rounded-lg transition-all duration-200 shadow-sm hover:shadow-md">
                 Plan gratis bezichtiging
                 <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
               </a>
@@ -182,7 +182,7 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
     <Partners />
 
     <!-- Diensten kort -->
-    <section class="py-16 md:py-20 bg-white">
+    <section id="diensten" class="py-16 md:py-20 bg-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-display mb-4">Wat wij doen in {loc.naam}</h2>
@@ -218,7 +218,7 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
     </section>
 
     <!-- Werkwijze -->
-    <section class="py-16 md:py-20 bg-gray-50">
+    <section id="werkwijze" class="py-16 md:py-20 bg-gray-50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-10 sm:mb-14">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-display mb-4">In 4 eenvoudige stappen</h2>
@@ -279,7 +279,7 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
     </section>
 
     <!-- Contact formulier -->
-    <section id="contact-locatie" class="py-16 md:py-20 bg-gray-50">
+    <section id="contact" class="py-16 md:py-20 bg-gray-50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
           <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight font-display mb-4">Ontruiming nodig in {loc.naam}?</h2>
