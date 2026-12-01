@@ -342,13 +342,13 @@ const andereLocaties = locaties.filter(l => l.slug !== loc.slug);
 
               <div>
                 <label for="type" class="block text-sm font-medium text-gray-700 mb-1.5">Type Ontruiming <span aria-hidden="true">*</span><span class="sr-only">(verplicht)</span></label>
-                <select id="type" name="type" required aria-required="true" class="w-full bg-gray-50 border border-gray-300 rounded-lg px-4 py-3 text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all">
+                <select id="type" name="type" required aria-required="true" style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%236b7280%27%3E%3Cpath d=%27M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z%27/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-size:1.25rem;background-position:right 0.75rem center" class="w-full appearance-none bg-gray-50 border border-gray-300 rounded-lg pl-4 pr-10 py-3 invalid:text-gray-400 text-gray-900 text-base sm:text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition-all">
                   <option value="">Selecteer type</option>
-                  <option value="woningontruiming">Woningontruiming</option>
-                  <option value="overlijden">Ontruiming na overlijden</option>
-                  <option value="bedrijfsontruiming">Bedrijfsontruiming</option>
-                  <option value="spoedontruiming">Spoedontruiming</option>
-                  <option value="anders">Anders</option>
+                  <option value="woningontruiming" class="text-gray-900">Woningontruiming</option>
+                  <option value="overlijden" class="text-gray-900">Ontruiming na overlijden</option>
+                  <option value="bedrijfsontruiming" class="text-gray-900">Bedrijfsontruiming</option>
+                  <option value="spoedontruiming" class="text-gray-900">Spoedontruiming</option>
+                  <option value="anders" class="text-gray-900">Anders</option>
                 </select>
               </div>
 
