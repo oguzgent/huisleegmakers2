@@ -6,6 +6,8 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: 'https://www.huisleegmakers.gent',
   output: 'static',
+  trailingSlash: 'never',
+  build: { format: 'file' },
   adapter: vercel(),
   integrations: [
     tailwind({ configFile: './tailwind.config.cjs' }),
@@ -14,7 +16,7 @@ export default defineConfig({
       lastmod: new Date(),
       serialize(item) {
         // Homepage: hoogste prioriteit
-        if (item.url === 'https://www.huisleegmakers.gent/') {
+        if (item.url === 'https://www.huisleegmakers.gent/' || item.url === 'https://www.huisleegmakers.gent') {
           item.priority = 1.0;
           item.changefreq = 'weekly';
         }

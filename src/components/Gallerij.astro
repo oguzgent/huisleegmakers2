@@ -67,9 +67,9 @@ const realCount = fotos.length;
     </div>
 
     <!-- Dots -->
-    <div class="flex items-center justify-center gap-3 mt-5">
+    <div class="flex items-center justify-center gap-4 mt-5">
       {fotos.map((_, i) => (
-        <button class="gallery-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-200 p-1 -m-1" data-index={i} aria-label={`Ga naar foto ${i + 1}`}></button>
+        <button class="gallery-dot relative w-3 h-3 rounded-full bg-gray-300 transition-all duration-200 before:absolute before:-inset-2 before:content-['']" data-index={i} aria-label={`Ga naar foto ${i + 1}`}></button>
       ))}
     </div>
   </div>

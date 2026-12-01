@@ -1,4 +1,5 @@
 ---
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
 export interface Props {
   title: string;
   description: string;
@@ -6,9 +7,10 @@ export interface Props {
   canonical?: string;
   keywords?: string;
   noindex?: boolean;
+  homeSchema?: boolean;
 }
 
-const { title, description, ogImage, canonical, keywords, noindex = false } = Astro.props;
+const { title, description, ogImage, canonical, keywords, noindex = false, homeSchema = false } = Astro.props;
 const siteUrl = 'https://www.huisleegmakers.gent';
 const pageUrl = canonical || siteUrl;
 ---
@@ -40,13 +42,11 @@ const pageUrl = canonical || siteUrl;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage || `${siteUrl}/og-image.jpg`} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    {homeSchema && (
+      <Fragment>
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
@@ -118,11 +118,13 @@ const pageUrl = canonical || siteUrl;
         }
       ]
     })} />
+      </Fragment>
+    )}
 
     <style is:global>
       html { scroll-behavior: smooth; }
-      body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-      h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+      body { font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif; }
+      h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif; }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
           animation-duration: 0.01ms !important;

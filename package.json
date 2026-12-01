@@ -13,12 +13,13 @@
     "@astrojs/sitemap": "^3.3.1",
     "@astrojs/tailwind": "^6.0.2",
     "@astrojs/vercel": "^8.1.4",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "@sanity/client": "^7.3.0",
     "@sanity/image-url": "^1.1.0",
     "@tailwindcss/typography": "^0.5.19",
     "astro": "^5.7.0",
     "autoprefixer": "^10.4.24",
-"resend": "^4.1.2",
+    "resend": "^4.1.2",
     "tailwindcss": "^3.4.17"
   },
   "devDependencies": {

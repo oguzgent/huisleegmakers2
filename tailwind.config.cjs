@@ -1,22 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ['./src/**/*.{astro,html,js,jsx,ts,tsx}'],
-  safelist: [
-    { pattern: /bg-brand-.*/ },
-    { pattern: /text-brand-.*/ },
-    { pattern: /border-brand-.*/ },
-    { pattern: /from-brand-.*/ },
-    { pattern: /via-brand-.*/ },
-    { pattern: /to-brand-.*/ },
-    { pattern: /ring-brand-.*/ },
-    { pattern: /shadow-brand-.*/ },
-    { pattern: /hover:bg-brand-.*/ },
-    { pattern: /hover:text-brand-.*/ },
-    { pattern: /hover:border-brand-.*/ },
-    { pattern: /focus:ring-brand-.*/ },
-    { pattern: /group-hover:bg-brand-.*/ },
-    { pattern: /group-hover:text-brand-.*/ },
-  ],
   theme: {
     extend: {
       colors: {
