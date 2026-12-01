@@ -1,6 +1,7 @@
 ---
 // Realisaties: voor/na per ruimte met schuifbalk. Gsm: swipen per paar. Pc: raster.
-const paren = [
+const { alleen, titel = 'Bekijk onze realisaties' } = Astro.props;
+const alleParen = [
   { naam: 'Woonkamer', voor: '/images/gallerij/woonkamer-voor.webp', voorAlt: 'Woonkamer voor ontruiming - vol met meubels, tapijt en persoonlijke spullen', na: '/images/gallerij/woonkamer-na.webp', naAlt: 'Woonkamer na ontruiming - volledig leeg en bezemschoon opgeleverd door Huisleegmakers' },
   { naam: 'Slaapkamer', voor: '/images/gallerij/slaapkamer-voor.webp', voorAlt: 'Slaapkamer voor ontruiming - bed, kledingkast en ladekast met persoonlijke spullen', na: '/images/gallerij/slaapkamer-na.webp', naAlt: 'Slaapkamer na ontruiming - volledig leeggeruimd en bezemschoon opgeleverd' },
   { naam: 'Badkamer', voor: '/images/gallerij/badkamer-voor.webp', voorAlt: 'Badkamer voor ontruiming - wasmachine, stoel en spullen rondom het bad', na: '/images/gallerij/badkamer-na.webp', naAlt: 'Badkamer na ontruiming - leeg en schoon opgeleverd door Huisleegmakers' },
@@ -8,12 +9,13 @@ const paren = [
   { naam: 'Terras', voor: '/images/gallerij/terras-voor.webp', voorAlt: 'Terras voor de opruiming - fiets, zakken, krukje en snoeiafval tegen de muur', na: '/images/gallerij/terras-na.webp', naAlt: 'Terras na de opruiming - leeg en schoon opgeleverd' },
   { naam: 'Zijgang', voor: '/images/gallerij/zijgang-voor.webp', voorAlt: 'Zijgang voor de opruiming - spiegel, dozen en afval tegen de gevel', na: '/images/gallerij/zijgang-na.webp', naAlt: 'Zijgang na de opruiming - pad vrij en schoon' }
 ];
+const paren = alleen ? alleParen.filter((p) => alleen.includes(p.naam)) : alleParen;
 ---
 
 <section id="gallerij" class="py-16 md:py-20 bg-white">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-8 md:mb-10">
-      <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight font-display mb-4">Bekijk onze realisaties</h2>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight font-display mb-4">{titel}</h2>
       <p class="text-gray-500 max-w-xl mx-auto">Schuif over de foto om het verschil te zien: voor en na onze ontruiming.</p>
     </div>
   </div>

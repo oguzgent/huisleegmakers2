@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DienstPagina from '../components/DienstPagina.astro';
+
+const url = 'https://www.huisleegmakers.gent/oud-ijzer-ophalen-gent';
+const faqs = [
+  { vraag: 'Is het ophalen echt gratis?', antwoord: 'Ja. Wij halen oud ijzer en andere metalen gratis bij u op en brengen het naar de recyclage. U betaalt niets.' },
+  { vraag: 'Komen jullie ook voor één klein stuk?', antwoord: 'Voor één los stuk combineren we de ophaling met een rit in uw buurt. Stuur ons gerust een foto, dan zeggen we meteen wanneer we langs kunnen komen.' },
+  { vraag: 'Wat nemen jullie niet gratis mee?', antwoord: 'Koelkasten en diepvriezers (daar zit koelgas in), en afval dat geen metaal is. Twijfelt u? Stuur een foto, dan zeggen we het meteen.' },
+  { vraag: 'Moet ik het zelf buiten zetten?', antwoord: 'Dat hoeft niet. Staat het in de garage, de kelder of de tuin, dan halen wij het daar op. We spreken samen een moment af.' },
+  { vraag: 'In welke gemeenten halen jullie op?', antwoord: 'In heel Gent en Groot-Gent, van Mariakerke tot Zwijnaarde en van Drongen tot Oostakker, en ook in de randgemeenten zoals Merelbeke, Melle, Destelbergen, Lochristi, Evergem, De Pinte en Sint-Martens-Latem.' },
+];
+---
+
+<Layout
+  title="Gratis oud ijzer ophalen in Gent en Groot-Gent | Huisleegmakers"
+  description="Oud ijzer of metaal in de garage, kelder of tuin? Huisleegmakers haalt het gratis bij u op in Gent en Groot-Gent. Stuur een foto of bel 0478 22 56 33."
+  canonical={url}
+  keywords="oud ijzer ophalen Gent, gratis oud ijzer ophalen, schroot ophalen Gent, metaal ophalen Gent, oude fiets ophalen Gent"
+>
+  <DienstPagina
+    kruimel="Oud ijzer ophalen Gent"
+    label="Gratis · Gent en Groot-Gent"
+    h1="Gratis oud ijzer ophalen in Gent en Groot-Gent"
+    intro="Ligt er oud ijzer in uw garage, kelder of tuin? Wij halen het gratis bij u op. Stuur ons een foto of een korte beschrijving, dan spreken we snel een moment af."
+    knop="Ophaling aanvragen"
+    watTitel="Wat halen wij gratis op?"
+    wat={[
+      'Oud ijzer en staal: rekken, hekwerk, buizen, balken',
+      'Oude fietsen en metalen tuinmeubels',
+      'Radiatoren en metalen onderdelen',
+      'Koper, aluminium en inox',
+      'Oude machines en metalen gereedschap',
+    ]}
+    watNoot="Niet gratis: koelkasten en diepvriezers (koelgas) en afval dat geen metaal is. Twijfelt u? Stuur een foto."
+    wanneerTitel="Handig als u"
+    wanneer={[
+      'de garage, kelder of zolder opruimt',
+      'verbouwt en oude radiatoren of buizen kwijt wil',
+      'een oude fiets of metalen tuinmeubels weg wil',
+      'een woning leegmaakt en het metaal apart wil laten ophalen',
+    ]}
+    stappen={[
+      { titel: 'Stuur een foto', tekst: 'Vul het formulier in, bel ons, of mail een foto naar info@huisleegmakers.gent. Zo zien we meteen wat er ligt.' },
+      { titel: 'Wij plannen een moment', tekst: 'We spreken een moment af dat u past, of combineren het met een rit in uw buurt.' },
+      { titel: 'Gratis opgehaald', tekst: 'Wij halen het op en brengen het naar de recyclage. U betaalt niets.' },
+    ]}
+    extraTitel="Moet er meer weg dan alleen ijzer?"
+    extraTekst="Wij ruimen ook volledige woningen, garages, kelders en tuinen leeg. Combineer het met de ophaling van uw oud ijzer."
+    faqs={faqs}
+    voorkeur="oudijzer"
+    contactTitel="Oud ijzer laten ophalen?"
+    contactTekst="Vul het formulier in en zet in de beschrijving wat er ligt. Wij reageren binnen 24 uur."
+  />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Gratis oud ijzer ophalen',
+    serviceType: 'Ophalen van oud ijzer en metalen',
+    url,
+    areaServed: { '@type': 'City', name: 'Gent' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    provider: { '@type': 'LocalBusiness', name: 'Huisleegmakers', telephone: '+32478225633', url: 'https://www.huisleegmakers.gent' },
+  })} />
+</Layout>

@@ -1,6 +1,8 @@
 ---
-const lokaal = Astro.url.pathname === '/' || Astro.url.pathname.startsWith('/woningontruiming-');
-const h = (id: string) => (lokaal ? '#' : '/#') + id;
+const pad = Astro.url.pathname;
+const lokaal = pad === '/' || pad.startsWith('/woningontruiming-');
+const heeftContact = lokaal || pad.startsWith('/tuin-opruimen') || pad.startsWith('/oud-ijzer');
+const h = (id: string) => ((id === 'contact' ? heeftContact : lokaal) ? '#' : '/#') + id;
 // Navigatie - compacter op mobiel
 ---
 

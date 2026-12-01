@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DienstPagina from '../components/DienstPagina.astro';
+
+const url = 'https://www.huisleegmakers.gent/tuin-opruimen-gent';
+const faqs = [
+  { vraag: 'Wat kost het om een tuin te laten opruimen?', antwoord: 'Dat hangt af van de grootte van de tuin, hoeveel er weg moet en hoe goed we erbij kunnen. Daarom komen we eerst gratis kijken. Daarna krijgt u een duidelijke offerte, zonder verborgen kosten.' },
+  { vraag: 'Voeren jullie het groenafval en de rommel ook af?', antwoord: 'Ja. Alles wat weg moet, nemen wij mee: snoeiafval, takken, oude tuinmeubels, potten en ander afval. U hoeft niets naar het containerpark te brengen.' },
+  { vraag: 'Kunnen jullie de tuin samen met de woning leegmaken?', antwoord: 'Ja, dat doen we vaak. Bij een woningontruiming nemen we de tuin, het terras en de zijgang in één keer mee. Eén afspraak, één offerte.' },
+  { vraag: 'Doen jullie ook tuinonderhoud of snoeiwerk?', antwoord: 'Wij richten ons op het opruimen en leegmaken van verwilderde tuinen. Verwilderd gras en onkruid maken we kort. Voor groter snoeiwerk of vast onderhoud: vraag het ons gerust, dan zeggen we eerlijk of we het kunnen doen.' },
+  { vraag: 'In welke gemeenten werken jullie?', antwoord: 'In heel Gent en Groot-Gent, van Mariakerke tot Zwijnaarde en van Drongen tot Oostakker, en ook in de randgemeenten zoals Merelbeke, Melle, Destelbergen, Lochristi, Evergem, De Pinte en Sint-Martens-Latem.' },
+];
+---
+
+<Layout
+  title="Tuin opruimen in Gent en Groot-Gent | Huisleegmakers"
+  description="Verwilderde tuin, snoeiafval of een vol terras? Huisleegmakers ruimt op en voert alles af in Gent en Groot-Gent. Gratis bezichtiging. Bel 0478 22 56 33."
+  canonical={url}
+  keywords="tuin opruimen Gent, tuin leegmaken Gent, verwilderde tuin Gent, snoeiafval afvoeren Gent, terras opruimen Gent"
+>
+  <DienstPagina
+    kruimel="Tuin opruimen Gent"
+    label="Tuin & buiten · Gent en Groot-Gent"
+    h1="Tuin opruimen in Gent en Groot-Gent"
+    intro="Verwilderde tuin, vol terras of een zijgang vol rommel? Wij ruimen op, voeren alles af en laten het netjes achter. Ook samen met een woningontruiming, in één keer."
+    knop="Plan gratis bezichtiging"
+    watTitel="Wat wij doen"
+    wat={[
+      'Verwilderd gras en onkruid kort maken',
+      'Snoeiafval, takken en groenafval afvoeren',
+      'Terras, koer, zijgang en tuinhuis leegmaken',
+      'Oude tuinmeubels, potten en rommel meenemen',
+      'Alles netjes en opgeruimd achterlaten',
+    ]}
+    watNoot="Groter snoeiwerk of vast tuinonderhoud? Vraag het ons gerust, dan zeggen we eerlijk wat we kunnen doen."
+    wanneerTitel="Wanneer bellen mensen ons?"
+    wanneer={[
+      'Na een overlijden: de woning én de tuin moeten leeg',
+      'Voor de verkoop of verhuur: de tuin moet er weer toonbaar uitzien',
+      'Een huurder vertrok en liet alles achter',
+      'De tuin is jaren niet aangepakt en u weet niet waar te beginnen',
+    ]}
+    stappen={[
+      { titel: 'Gratis bezichtiging', tekst: 'Bel, vul het formulier in of mail een paar foto\'s naar info@huisleegmakers.gent. Wij komen gratis kijken.' },
+      { titel: 'Duidelijke offerte', tekst: 'U krijgt een vrijblijvende offerte. Geen verborgen kosten.' },
+      { titel: 'Opgeruimd en afgevoerd', tekst: 'Wij ruimen op, voeren alles af en laten de tuin netjes achter.' },
+    ]}
+    fotos={['Tuin', 'Terras', 'Zijgang']}
+    fotoTitel="Voor en na: tuin, terras en zijgang"
+    extraTitel="Moet het huis ook leeg?"
+    extraTekst="Wij maken ook volledige woningen leeg: van zolder tot kelder, bezemschoon opgeleverd. Huis en tuin in één keer scheelt u tijd en zorgen."
+    faqs={faqs}
+    voorkeur="tuin"
+    contactTitel="Tuin laten opruimen?"
+    contactTekst="Vraag een gratis bezichtiging aan. Wij reageren binnen 24 uur."
+  />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Tuin opruimen',
+    serviceType: 'Tuin opruimen en afvoeren van groenafval',
+    url,
+    areaServed: { '@type': 'City', name: 'Gent' },
+    provider: { '@type': 'LocalBusiness', name: 'Huisleegmakers', telephone: '+32478225633', url: 'https://www.huisleegmakers.gent' },
+  })} />
+</Layout>
