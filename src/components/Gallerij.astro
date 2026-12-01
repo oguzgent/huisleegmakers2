@@ -21,9 +21,9 @@ const paren = [
   <div id="vn-track" class="flex gap-4 overflow-x-auto snap-x snap-mandatory px-4 pb-2 scroll-px-4 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible md:max-w-6xl md:mx-auto md:px-6 lg:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
     {paren.map((p) => (
       <figure class="snap-center flex-shrink-0 w-[85%] sm:w-[60%] md:w-auto">
-        <div class="vn relative aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 border border-gray-100 shadow-sm select-none" style="--pos:50%">
-          <img src={p.na} alt={p.naAlt} class="absolute inset-0 w-full h-full object-cover" width="400" height="300" loading="lazy" draggable="false" />
-          <img src={p.voor} alt={p.voorAlt} class="absolute inset-0 w-full h-full object-cover" style="clip-path:inset(0 calc(100% - var(--pos)) 0 0)" width="400" height="300" loading="lazy" draggable="false" />
+        <div class="vn relative aspect-[4/5] rounded-xl overflow-hidden bg-gray-100 border border-gray-100 shadow-sm select-none" style="--pos:50%">
+          <img src={p.na} srcset={`${p.na.replace(".webp","-600.webp")} 560w, ${p.na} 900w`} sizes="(min-width:1024px) 360px, (min-width:768px) 45vw, 85vw" alt={p.naAlt} decoding="async" class="vn-img absolute inset-0 w-full h-full object-cover" width="900" height="1125" loading="lazy" draggable="false" />
+          <img src={p.voor} srcset={`${p.voor.replace(".webp","-600.webp")} 560w, ${p.voor} 900w`} sizes="(min-width:1024px) 360px, (min-width:768px) 45vw, 85vw" alt={p.voorAlt} decoding="async" class="vn-img absolute inset-0 w-full h-full object-cover" style="clip-path:inset(0 calc(100% - var(--pos)) 0 0);will-change:clip-path" width="900" height="1125" loading="lazy" draggable="false" />
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-semibold bg-gray-900/70 text-white pointer-events-none">Voor</span>
           <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-600 text-white pointer-events-none">Na</span>
           <div class="absolute inset-y-0 w-0.5 bg-white shadow pointer-events-none" style="left:var(--pos)" aria-hidden="true">
@@ -48,7 +48,8 @@ const paren = [
   document.querySelectorAll<HTMLElement>('.vn').forEach((box) => {
     const r = box.querySelector<HTMLInputElement>('.vn-range')!;
     const h = box.querySelector<HTMLElement>('.vn-handle')!;
-    const set = (v: number) => { v = Math.max(0, Math.min(100, v)); box.style.setProperty('--pos', v + '%'); r.value = String(Math.round(v)); };
+    let raf = 0, want = 50;
+    const set = (v: number) => { want = Math.max(0, Math.min(100, v)); if (!raf) raf = requestAnimationFrame(() => { raf = 0; box.style.setProperty('--pos', want + '%'); r.value = String(Math.round(want)); }); };
     const fromX = (x: number) => { const b = box.getBoundingClientRect(); set(((x - b.left) / b.width) * 100); };
     r.addEventListener('input', () => set(+r.value));
     let drag = false;
@@ -60,6 +61,11 @@ const paren = [
     box.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
     box.addEventListener('click', (e) => { if (Math.abs(e.clientX - sx) < 8 && Math.abs(e.clientY - sy) < 8) fromX(e.clientX); });
   });
+  const sec = document.getElementById('gallerij');
+  if (sec && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { sec.querySelectorAll<HTMLImageElement>('.vn-img').forEach((i) => (i.loading = 'eager')); io.disconnect(); } }, { rootMargin: '600px 0px' });
+    io.observe(sec);
+  }
   const track = document.getElementById('vn-track');
   const dots = document.querySelectorAll<HTMLElement>('.vn-dot');
   if (track && dots.length) {
