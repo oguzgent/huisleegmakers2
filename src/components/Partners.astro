@@ -5,6 +5,7 @@ const partners = [
   { naam: 'Convas', logo: '/logos/convas.svg', url: 'https://convas.be', h: 'h-7' },
   { naam: 'Dimensa', logo: '/logos/dimensa.svg', url: 'https://www.dimensa.be', h: 'h-10' },
   { naam: 'OCMW Gent', logo: '/logos/ocmw-gent.svg', url: 'https://stad.gent/nl/samenleven-welzijn-gezondheid/ocmw-gent', h: 'h-10' },
+  { naam: 'Panasonic Belgium', logo: '/logos/panasonic.png', url: null, h: 'h-6' },
   { naam: 'MOS Reinigingsservice', logo: '/logos/mos.svg', url: 'https://www.mos.gent', h: 'h-10' },
   { naam: 'Duran Containerverhuur', logo: '/logos/duran.webp', url: null, h: 'h-9' },
 ];
@@ -27,7 +28,7 @@ const rij = [...partners, ...partners];
             <span class="mt-2 text-xs font-medium text-gray-500">{p.naam}</span>
           </>
         );
-        const cls = 'flex flex-col items-center justify-center w-44 lg:w-40 h-28 bg-white border border-gray-100 rounded-2xl shadow-sm';
+        const cls = 'flex flex-col items-center justify-center w-44 lg:w-36 h-28 px-2 text-center bg-white border border-gray-100 rounded-2xl shadow-sm';
         return (
           <li class={dubbel ? 'md:hidden' : ''} aria-hidden={dubbel ? 'true' : undefined}>
             {p.url
